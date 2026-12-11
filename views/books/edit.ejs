@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Book</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include('../partials/nav.ejs') %>
+    <h1>Edit Book</h1>
+    <form action="/books/<%= book._id %>?_method=PUT" method="POST">
+        <label for="title">Book title:</label>
+        <input type="text" id="title" name="title" value="<%= book.title %>" required>
+        <label for="author">Author:</label>
+        <input type="text" id="author" name="author" value="<%= book.author %>" required>
+        <label for="subject">Subject:</label>
+        <input type="text" id="subject" name="subject" value="<%= book.subject %>" required>
+        <label for="desc">Description:</label>
+        <textarea id="desc" name="desc" required><%= book.desc %></textarea>
+        <label for="img">Image URL:</label>
+        <input type="url" id="img" name="img" value="<%= book.img %>" required>
+        <div>
+        <input type="checkbox" id="isAvailable" name="isAvailable" <% if(book.isAvailable) {%>checked<%} %> >
+        <label for="isAvailable">Available?</label>
+        </div>
+        <button type="submit">Edit Book</button>
+    </form>
+</body>
+</html>

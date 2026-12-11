@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= book.title %></title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include('../partials/nav.ejs') %>
+    <main class="book-details">
+     <div class="book-cover">
+        <img class="book-photo" src="<%= book.img %>" alt="<%= book.title %>">
+     </div>
+    <div class="book-info">
+    <h1><%= book.title %></h1>
+    <p class="book-author">By <%= book.author%></p>
+    <div class="book-divider"></div>
+    <div class="book-subject">
+    <span>SUBJECT</span>
+    <p><%= book.subject%></p>
+    </div>
+    <div class="book-description-section">
+        <h3>About this book</h3>
+        <p class="book-description"><%= book.desc %></p>
+    </div>
+    <div class="book-status">
+        <span>LIBRARY STATUS</span>
+    <% if(book.isAvailable){ %>
+        <p class="availability available">Available</p>
+    <% }else{ %>
+        <p class="availability unavailable">Currently unavailable</p>
+    <% } %>
+    </div>
+    <div class="book-divider"></div>
+    <div class="book-actions">
+        <a class="edit-button" href="/books/<%= book._id %>/edit">EDIT</a>
+    <form action="/books/<%= book._id %>?_method=DELETE" method="POST">
+    <button class="delete-button" type="submit">DELETE</button>
+    </form>
+    </div>
+    </div>
+</main>
+</body>
+</html>
