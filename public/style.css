@@ -48,3 +48,64 @@ img {
     border-radius: 12px;
     margin: 10px auto;
 }
+
+
+form {
+    display: grid;
+    gap: 12px;
+    max-width: 420px;
+}
+
+input[type="text"],
+input[type="url"],
+textarea,
+button {
+    font: inherit;
+    padding: 10px;
+    border: 1px solid #C6AA86;
+    border-radius: 6px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+button {
+    background: #493326;
+    color: #F3EBDD;
+    cursor: pointer;
+}
+
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 240px);
+    gap: 20px;
+    justify-content: start;
+    margin-top: 24px;
+}
+
+.book-card {
+    width: 240px;
+    box-sizing: border-box;
+    padding: 16px;
+    background-color: #E5D5BE;
+    border: 1px solid #C6AA86;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.book-card img {
+    display: block;
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 0 auto;
+}
+
+.book-card h2 a {
+    color: #493326;
+    text-decoration: none;
+}

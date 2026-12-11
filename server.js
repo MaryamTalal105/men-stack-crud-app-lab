@@ -41,3 +41,27 @@ app.get('/',(req,res) => {
 app.listen(3000, () => {
     console.log('Listening on port 3000')
 })
+
+app.get(('/books/new'), (req,res) => {
+    res.render('books/new.ejs')
+})
+
+app.post(('/books'), async(req,res) => {
+  if(req.body.isAvailable === 'on'){
+    req.body.isAvailable = true
+  }else{
+    req.body.isAvailable = false
+  }
+  const createdBook = await Book.create(req.body)
+  console.log(createdBook)
+  res.redirect('/books')
+  
+})
+
+app.get(('/books'), async (req,res) => {
+    const allBooks = await Book.find({})
+    console.log(allBooks)
+    res.render('books/index.ejs' , {
+        books: allBooks
+    })
+})
