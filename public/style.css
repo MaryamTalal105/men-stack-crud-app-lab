@@ -1,0 +1,50 @@
+body {
+    font-family: Georgia, serif;
+    margin: 0;
+    padding: 10px 12px;
+    min-height: 100vh;
+    background-color: #F3EBDD;
+    color: #493326;
+}
+
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+    padding: 8px 0;
+    border-bottom: 1px solid #C6AA86;
+}
+
+nav a {
+    color: #493326;
+    font-size: 17px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #A0784F;
+}
+
+
+a {
+    color: #79583D;
+}
+
+
+img {
+    max-width: 100%;
+    border-radius: 12px;
+}
+
+
+.hero {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 650px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 10px auto;
+}
